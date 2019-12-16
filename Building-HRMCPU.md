@@ -4,6 +4,7 @@
 
 * global: build-essential make
 * yosys: pkg-config clang tclsh tcl-dev libreadline-dev bison flex
+* iverilog: libbz2-1.0 libbz2-dev
 
 # Build on Windows
 
