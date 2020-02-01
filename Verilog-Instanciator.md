@@ -25,7 +25,7 @@ module ALU (
 endmodule
 ```
 
-We'd like to instanciate it once in a new top module. Let's call "alu0" this new instance of ALU. 
+We'd like to instanciate it once in a new top module. Let's call `alu0` this new instance of ALU. 
 
 First, we'll start by declaring new wires:
 
