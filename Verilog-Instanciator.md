@@ -37,6 +37,28 @@ wire signed [7:0] o_alu0_aluOut;
 wire              o_alu0_flag;
 ```
 
-I put it in practice, manually, while connecting all the modules in my HRM CPU microprocessor design. And it helped me a lot!
+Then, we instanciate the module:
+```
+ALU alu0 (
+   //---- input ports ----
+   .aluCtl(i_alu0_aluCtl),
+   .inR   (i_alu0_inR   ),
+   .inM   (i_alu0_inM   ),
+   //---- output ports ----
+   .aluOut(o_alu0_aluOut),
+   .flag  (o_alu0_flag  )
+);
+```
+
+Finally, we just have to assign an existing wire to all of the input ports of our instance: we can either using an input port of the outter module or an output port of another submodule.
+
+```
+// Connect Inputs:
+assign i_alu0_aluCtl = cu_aluCtl ;
+assign i_alu0_inR    = R_value ;
+assign i_alu0_inM    = mem_M ;
+```
+
+I have put this method in practice (manually) when connecting all the submodules in my HRM CPU microprocessor design. And frankly it helped me a lot and makes the design easier to follow!
 
 Then I though I could automate it! Which I did!
