@@ -98,13 +98,8 @@ assign i_alu0_inM    =  ;
 
 ## Parameters
 
-My vhelper scripts also supports parameters being passed to the submodule. 
+My vhelper scripts also supports parameters being passed to the submodule. For example, this module have two parameters `` and ``:
 
-Notice in the following example the two lines that were added to allow us to specify a value to each parameter:
-```
-// defparam rom.PROGRAM = ;
-// defparam rom.SIZE = ;
-```
 
 ```
 // ---------------------------------------- //
@@ -129,8 +124,15 @@ PROG rom (
 assign i_rom_Addr =  ;
 assign i_rom_clk  =  ;
 // ---------------------------------------- //
-
 ```
+
+Notice the two lines that were added before the input port connexions to allow us to optionally specify a value to each parameter:
+```
+// defparam rom.PROGRAM = ;
+// defparam rom.SIZE = ;
+```
+Uncomment the line as necesarry.
+
 
 ## Notes
 
