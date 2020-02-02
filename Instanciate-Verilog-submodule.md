@@ -63,7 +63,7 @@ I have put this method in practice (manually) when connecting all the submodules
 
 ## Why do it manually? -- Just don't !
 
-Why do it manually, when you can automate it, right?... After finding a (working) Verilog parser, I created a small python script that will prepare the instanciation sentences from a module source (verilog file), ready to be copy-pasted into our outter module!
+Why do it manually, when you can automate it, right?... After finding a (working) Verilog parser, I wrote a [simple python script](https://github.com/adumont/hrm-cpu/blob/master/verilog/vhelper.py) that will prepare the instanciation sentences from a module source (verilog file), ready to be copy-pasted into our outter module!
 
 See the example:
 
