@@ -141,7 +141,7 @@ Uncomment these lines as necesarry.
 
 When importing a verilog module as a new code block in IceStudio, you need to manually specify the input/output ports (with corresponding width and range) and parameters. Also, if you module use any `output reg` declaration, you'll need to manually add new `reg <portname>` declarations at the top of the code block.
 
-When you have more than a couple ports, it can become a real pain if done manually. My `vhelper.py` script helps with that.
+When you have more than a couple ports, it can become a real pain if done manually. My `vhelper.py` script helps with that ([script is here](https://github.com/adumont/hrm-cpu/blob/master/verilog/vhelper.py)).
 
 Example of an FSM module with 8 input ports, and 15 output ports. We invoque this functionality of `vhelper.py` with the `-i` flag (i for IceStudio):
 
