@@ -1,12 +1,12 @@
-# Instanciate Verilog submodule
+# Instantiate Verilog submodule
 
-I've always thought it was a pain to instanciate a submodule within another verilog module: you have to indicate every single port name from the submodule, indicate which wire you will connect it to... And what about the naming of all those wires? Do you name them from the point of view of the outter module or from the point of view of the submodules, or you pick whatever existing wire you already have defined in the outter module?
+I've always thought it was a pain to instantiate a submodule within another verilog module: you have to indicate every single port name from the submodule, indicate which wire you will connect it to... And what about the naming of all those wires? Do you name them from the point of view of the outter module or from the point of view of the submodules, or you pick whatever existing wire you already have defined in the outter module?
 
 I personally couldn't find any systematic method regarding how to handle this in a mechanical way. So I came up with my own way!
 
 ## The principles behind it
 
-For every module M we will instanciate, we will declare new wires for all ports of M. The name of these wires will follow these rules:
+For every module M we will instantiate, we will declare new wires for all ports of M. The name of these wires will follow these rules:
 - Input/Output wires will have their names prefixed with i_/o_,
 - Followed by the name of the instance of the module,
 - Followed by the port name
@@ -25,7 +25,7 @@ module ALU (
 endmodule
 ```
 
-We'd like to instanciate it once in a new top module. Let's call `alu0` this new instance of ALU. 
+We'd like to instantiate it once in a new top module. Let's call `alu0` this new instance of ALU. 
 
 First, we'll start by declaring new wires:
 
@@ -37,7 +37,7 @@ wire signed [7:0] o_alu0_aluOut;
 wire              o_alu0_flag;
 ```
 
-Then, we instanciate the module:
+Then, we instantiate the module:
 ```
 ALU alu0 (
    //---- input ports ----
@@ -63,7 +63,7 @@ I have put this method in practice (manually) when connecting all the submodules
 
 ## Why do it manually? -- Just don't !
 
-Why do it manually, when you can automate it, right?... After finding a (working) Verilog parser, I wrote a [simple python script](https://github.com/adumont/hrm-cpu/blob/master/verilog/vhelper.py) that will prepare the instanciation sentences from a module source (verilog file), ready to be copy-pasted into our outter module!
+Why do it manually, when you can automate it, right?... After finding a (working) Verilog parser, I wrote a [simple python script](https://github.com/adumont/hrm-cpu/blob/master/verilog/vhelper.py) that will prepare the instantiation sentences from a module source (verilog file), ready to be copy-pasted into our outter module!
 
 See the example:
 
@@ -137,7 +137,7 @@ Uncomment these lines as necesarry.
 
 - My scripts depends on [HDLParse](https://kevinpt.github.io/hdlparse/), you can install it with: `pip3 install --user hdlparse`
 
-# Help with instanciation as code blocks in IceStudio
+# Help with instantiation as code blocks in IceStudio
 
 When importing a verilog module as a new code block in IceStudio, you need to manually specify the input/output ports (with corresponding width and range) and parameters. Also, if you module use any `output reg` declaration, you'll need to manually add new `reg <portname>` declarations at the top of the code block.
 
