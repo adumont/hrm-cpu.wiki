@@ -95,3 +95,43 @@ assign i_alu0_inR    =  ;
 assign i_alu0_inM    =  ;
 // ---------------------------------------- //
 ```
+
+## Parameters
+
+My vhelper scripts also supports parameters being passed to the submodule. 
+
+Notice in the following example the two lines that were added to allow us to specify a value to each parameter:
+```
+// defparam rom.PROGRAM = ;
+// defparam rom.SIZE = ;
+```
+
+```
+// ---------------------------------------- //
+// rom (PROG)
+//
+
+wire [7:0] i_rom_Addr;
+wire       i_rom_clk;
+wire       o_rom_Data;
+
+PROG rom (
+   //---- input ports ----
+   .Addr(i_rom_Addr),
+   .clk (i_rom_clk ),
+   //---- output ports ----
+   .Data(o_rom_Data)
+);
+// Define Parameters:
+// defparam rom.PROGRAM = ;
+// defparam rom.SIZE = ;
+// Connect Inputs:
+assign i_rom_Addr =  ;
+assign i_rom_clk  =  ;
+// ---------------------------------------- //
+
+```
+
+## Notes
+
+- My scripts depends on [HDLParse](https://kevinpt.github.io/hdlparse/), you can install it with: `pip3 install --user hdlparse`
